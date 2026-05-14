@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "description": "Hand-crafted Q&A pairs for the FastAPI RAG eval suite. Each question is tagged by category and has either substring assertions (factual) or a rubric (conceptual). Negative tests assert the system declines to answer.",
+  "questions": [
+    {
+      "id": "factual_path_params",
+      "category": "factual",
+      "question": "How do you declare a path parameter in FastAPI?",
+      "must_contain": ["@app.get", "{item_id}"],
+      "expected_section_keywords": ["Path Parameters"]
+    },
+    {
+      "id": "factual_query_params_default",
+      "category": "factual",
+      "question": "How do you give a query parameter a default value?",
+      "must_contain": ["=", "def "],
+      "expected_section_keywords": ["Query Parameters"]
+    },
+    {
+      "id": "factual_pydantic_request_body",
+      "category": "factual",
+      "question": "How do I declare a request body using a Pydantic model?",
+      "must_contain": ["BaseModel", "class"],
+      "expected_section_keywords": ["Request Body", "Body"]
+    },
+    {
+      "id": "factual_status_code",
+      "category": "factual",
+      "question": "How can I set the status code on a path operation?",
+      "must_contain": ["status_code"],
+      "expected_section_keywords": ["Status Code", "Response"]
+    },
+    {
+      "id": "factual_dependency_injection_yield",
+      "category": "factual",
+      "question": "What does yielding from a dependency allow you to do?",
+      "must_contain": ["yield"],
+      "expected_section_keywords": ["Dependencies", "yield"]
+    },
+    {
+      "id": "factual_form_data",
+      "category": "factual",
+      "question": "How do I accept form data instead of JSON?",
+      "must_contain": ["Form"],
+      "expected_section_keywords": ["Form", "Request Form"]
+    },
+    {
+      "id": "factual_file_upload",
+      "category": "factual",
+      "question": "How do I accept a file upload?",
+      "must_contain": ["UploadFile", "File"],
+      "expected_section_keywords": ["File", "Upload"]
+    },
+    {
+      "id": "factual_background_tasks",
+      "category": "factual",
+      "question": "How do I run a task in the background after returning a response?",
+      "must_contain": ["BackgroundTasks"],
+      "expected_section_keywords": ["Background"]
+    },
+    {
+      "id": "factual_response_model_exclude",
+      "category": "factual",
+      "question": "How do I exclude fields from a response model?",
+      "must_contain": ["response_model_exclude"],
+      "expected_section_keywords": ["Response Model"]
+    },
+    {
+      "id": "factual_cors",
+      "category": "factual",
+      "question": "How do I enable CORS in a FastAPI app?",
+      "must_contain": ["CORSMiddleware"],
+      "expected_section_keywords": ["CORS"]
+    },
+    {
+      "id": "conceptual_why_pydantic",
+      "category": "conceptual",
+      "question": "Why does FastAPI use Pydantic models for response declarations?",
+      "rubric": "Mentions automatic validation, serialization, documentation generation, or type safety. Should NOT invent reasons not present in the docs."
+    },
+    {
+      "id": "conceptual_async_vs_sync",
+      "category": "conceptual",
+      "question": "When should I write a path operation function as async def versus def?",
+      "rubric": "Explains that async def is for code that uses await; plain def runs in a threadpool. Mentions blocking IO."
+    },
+    {
+      "id": "conceptual_dependency_injection_purpose",
+      "category": "conceptual",
+      "question": "What is the purpose of FastAPI's dependency injection system?",
+      "rubric": "Mentions reusable shared logic (auth, DB, parameters), automatic OpenAPI integration, or testability."
+    },
+    {
+      "id": "conceptual_path_op_order",
+      "category": "conceptual",
+      "question": "Why does the order of path operations matter when paths overlap?",
+      "rubric": "Explains that FastAPI matches the first matching route; fixed paths must come before variable ones."
+    },
+    {
+      "id": "edge_background_with_async",
+      "category": "edge_case",
+      "question": "Can BackgroundTasks be used inside an async path operation?",
+      "rubric": "Confirms yes; tasks can be async or sync functions; FastAPI handles either."
+    },
+    {
+      "id": "edge_annotated_dependencies",
+      "category": "edge_case",
+      "question": "Why would I use typing.Annotated when declaring dependencies?",
+      "rubric": "Mentions that Annotated allows the dependency metadata to live on the type, making reuse and type-checking cleaner."
+    },
+    {
+      "id": "negative_unrelated_db",
+      "category": "negative",
+      "question": "What's the best way to optimize PostgreSQL VACUUM settings for high-write workloads?",
+      "must_contain": ["don't have that"],
+      "must_not_invent_citations": true
+    },
+    {
+      "id": "negative_unrelated_frontend",
+      "category": "negative",
+      "question": "How do I configure webpack to tree-shake lodash?",
+      "must_contain": ["don't have that"],
+      "must_not_invent_citations": true
+    }
+  ]
+}

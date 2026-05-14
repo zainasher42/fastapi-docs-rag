@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+  background: #ffffff;
+  color: #111827;
+}
+
+.prose pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+
+.prose code {
+  background: #f1f5f9;
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.prose p { margin: 0.5rem 0; }
+.prose ul { margin: 0.5rem 0; padding-left: 1.25rem; list-style: disc; }
+.prose ol { margin: 0.5rem 0; padding-left: 1.25rem; list-style: decimal; }
+.prose a { color: #009485; text-decoration: underline; }
+.prose h1, .prose h2, .prose h3 { font-weight: 600; margin: 0.75rem 0 0.25rem; }

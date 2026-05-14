@@ -216,3 +216,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# Ingestion cache (cloned FastAPI repo, generated reports)
+backend/.cache/
+backend/evals/last_run.md
+
+# macOS
+.DS_Store
+
+# Claude Code (per-project settings)
+.claude/
